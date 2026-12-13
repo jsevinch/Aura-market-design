@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AurA — Curated Marketplace</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23879681'/%3E%3Cpath d='M12 22 C 26 10, 42 10, 52 18' stroke='%23F7F6F2' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='bold' fill='%23FFFFFF'%3EA%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23F4F2ED'/%3E%3Cpath d='M12 46 C 18 20, 35 12, 52 14' stroke='%238C9A84' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ctext x='38' y='51' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%232C2D2E'%3EA%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="design.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="#" class="logo" aria-label="AurA Home">
+            <svg width="120" height="44" viewBox="0 0 140 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Arching Aura Line -->
+                <path d="M12 22 C 42 5, 85 5, 115 16" stroke="#8DA399" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Sparkle Star -->
+                <path d="M121 9 L122.8 14.2 L128 16 L122.8 17.8 L121 23 L119.2 17.8 L114 16 L119.2 14.2 Z" fill="#8DA399"/>
+                <!-- Wordmark -->
+                <text x="14" y="42" fill="#2C2D2E" font-family="Montserrat, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="-1">Aur<tspan fill="#879681">A</tspan></text>
+            </svg>
+        </a>
+
+        <button type="button" class="catalog-btn" id="catalogBtn">☰ Catalog</button>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search for products..." aria-label="Search products">
+            <button type="button" id="searchBtn" aria-label="Search">🔍</button>
+        </div>
+
+     <div class="nav-actions">
+            <button type="button" class="nav-btn" id="signInBtn">
+                <span class="icon-wrap">
+                    <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-4 12.5-4 14 0"/></svg>
+                </span>
+                <span class="nav-label" id="signInText">Sign in</span>
+            </button>
+
+            <button type="button" class="nav-btn" id="wishlistBtn">
+                <span class="icon-wrap">
+                    <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                    <span class="nav-badge" id="wishlistCount">0</span>
+                </span>
+                <span class="nav-label">Wishlist</span>
+            </button>
+
+            <button type="button" class="nav-btn" id="ordersBtn">
+                <span class="icon-wrap">
+                    <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 7.3L12 12l8.7-4.7"/><path d="M12 22V12"/></svg>
+                    <span class="nav-badge" id="ordersCount">0</span>
+                </span>
+                <span class="nav-label">Orders</span>
+            </button>
+
+            <button type="button" class="nav-btn cart-btn" id="cartBtn">
+                <span class="icon-wrap">
+                    <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+                    <span class="nav-badge" id="cartCount">0</span>
+                </span>
+                <span class="nav-label">Cart</span>
+            </button>
+        </div>
+
+    </header>
+
+    <!-- CATEGORIES -->
+    <nav class="categories" id="categories">
+        <button type="button" class="cat-link active" data-category="All Goods">All Goods</button>
+        <button type="button" class="cat-link" data-category="Home & Living">Home &amp; Living</button>
+        <button type="button" class="cat-link" data-category="Beauty & Care">Beauty &amp; Care</button>
+        <button type="button" class="cat-link" data-category="Stationery">Stationery</button>
+        <button type="button" class="cat-link" data-category="Accessories">Accessories</button>
+        <button type="button" class="cat-link" data-category="Tech & Audio">Tech &amp; Audio</button>
+        <button type="button" class="cat-link" data-category="Wellness">Wellness</button>
+    </nav>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">THE ART OF EVERYDAY LIVING</p>
+                <h1>Find your kind<br>of beautiful.</h1>
+                <p>
+                    Thoughtfully selected pieces for a more
+                    inspired everyday life.
+                </p>
+                <button type="button" class="hero-btn" id="exploreBtn">
+                    Explore collection →
+                </button>
+            </div>
+        </section>
+
+        <!-- PRODUCTS -->
+        <section class="products-section" id="shop">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">OUR COLLECTION</p>
+                    <h2>Discover something lovely.</h2>
+                </div>
+
+                <select id="sortSelect" aria-label="Sort products">
+                    <option value="featured">Featured</option>
+                    <option value="low-high">Price: Low to High</option>
+                    <option value="high-low">Price: High to Low</option>
+                    <option value="rating">Top Rated</option>
+                </select>
+            </div>
+
+            <p class="result-count" id="resultCount"></p>
+         <div class="product-grid" id="productGrid"></div>
+
+            <p class="empty-message" id="emptyMessage" hidden>
+                No products found. Try another search.
+            </p>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h2>AurA</h2>
+        <p>Curated with care. Designed for everyday living.</p>
+        <p>© 2026 AurA Marketplace. All rights reserved.</p>
+    </footer>
+
+    <!-- CART DRAWER OVERLAY & PANEL -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
+        <div class="cart-drawer-header">
+            <h3>Your Cart</h3>
+            <button type="button" class="close-cart-btn" id="closeCartBtn" aria-label="Close Cart">✕</button>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart-text">Your cart is currently empty.</p>
+        </div>
+
+        <div class="cart-drawer-footer">
+        <!-- PROMO CODE -->
+            <div class="promo-row">
+                <input type="text" id="promoInput" class="promo-input" placeholder="Promo code (try AURA10)">
+                <button type="button" id="applyPromoBtn" class="promo-btn">Apply</button>
+            </div>
+            <p class="promo-status" id="promoStatus"></p>
+
+            <!-- PAYMENT METHOD -->
+            <div class="payment-box">
+                <label class="payment-label">Payment Method:</label>
+                <select id="paymentMethod" class="payment-select">
+                    <option value="Card (Uzcard / Humo / Visa)">💳 Pay by Card Now</option>
+                    <option value="After Delivery (Cash / Terminal)">🚚 Pay After Ordering (Upon Delivery)</option>
+                </select>
+            </div>
+
+            <div class="cart-total-row">
+                <span>Total:</span>
+                <strong id="cartTotal">$0.00</strong>
+            </div>
+            <button type="button" class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+        </div>
+    </aside>
+
+    <!-- CATALOG DROPDOWN -->
+    <div class="catalog-dropdown" id="catalogDropdown">
+        <div class="catalog-dropdown-header">
+            <span>Browse Departments</span>
+            <button type="button" class="close-modal-btn" id="closeCatalogBtn" aria-label="Close Catalog">✕</button>
+        </div>
+        <div class="catalog-grid" id="catalogGrid"></div>
+    </div>
+
+    <!-- UNIVERSAL MODAL OVERLAY -->
+    <div class="modal-overlay" id="modalOverlay"></div>
+
+    <!-- PRODUCT QUICK-VIEW MODAL -->
+    <div class="modal-box quickview-modal" id="quickViewModal" role="dialog" aria-modal="true">
+        <button type="button" class="close-modal-btn modal-top-close" id="closeQuickViewBtn" aria-label="Close Preview">✕</button>
+        <div class="quickview-content" id="quickViewContent"></div>
+    </div>
+
+    <!-- SIGN-IN & CHECKOUT RECEIPT MODAL -->
+    <div class="modal-box info-modal" id="infoModal" role="dialog" aria-modal="true">
+        <button type="button" class="close-modal-btn modal-top-close" id="closeInfoModalBtn" aria-label="Close Window">✕</button>
+        <div id="infoModalContent"></div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
